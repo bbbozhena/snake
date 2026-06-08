@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #010409;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e6edf3;
+    }
+
+    #game-wrapper {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    #canvas-container {
+      border: 2px solid #30363d;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 32px rgba(56, 189, 101, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* ── GUI Panel ──────────────────────────────────────────────────── */
+    #gui {
+      width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    /* Scores */
+    .score-block {
+      text-align: center;
+    }
+    .score-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8b949e;
+      margin-bottom: 3px;
+    }
+    .score-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #3fb950;
+      line-height: 1;
+    }
+
+    /* Mode selector */
+    .section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8b949e;
+      margin-bottom: 10px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .mode-option:hover { background: #21262d; }
+
+    .mode-option input[type="radio"] {
+      accent-color: #3fb950;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mode-option label {
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Mode radio disabled state */
+    .mode-option input:disabled,
+    .mode-option input:disabled + label {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .mode-option:has(input:disabled) { cursor: not-allowed; }
+
+    /* Buttons */
+    #buttons-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .btn:hover  { filter: brightness(1.15); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-play { background: #238636; color: #fff; }
+    .btn-menu { background: #1f6feb; color: #fff; }
+    .btn-exit {
+      background: transparent;
+      color: #8b949e;
+      border: 1px solid #30363d;
+    }
+    .btn-exit:hover { color: #e6edf3; border-color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="canvas-container"></div>
+
+    <div id="gui">
+      <!-- Scores -->
+      <div class="card score-block">
+        <div class="score-label">Best Score</div>
+        <div class="score-value" id="best-score">0</div>
+      </div>
+      <div class="card score-block">
+        <div class="score-label">Current Score</div>
+        <div class="score-value" id="current-score">0</div>
+      </div>
+
+      <!-- Mode selector -->
+      <div class="card">
+        <div class="section-title">Game Mode</div>
+        <div class="mode-list">
+          <div class="mode-option">
+            <input type="radio" name="mode" id="m-classic" value="classic" checked>
+            <label for="m-classic">Classic</label>
+          </div>
+          <div class="mode-option">
+            <input type="radio" name="mode" id="m-god" value="god">
+            <label for="m-god">God Mode</label>
+          </div>
+          <div class="mode-option">
+            <input type="radio" name="mode" id="m-walls" value="walls">
+            <label for="m-walls">Walls</label>
+          </div>
+          <div class="mode-option">
+            <input type="radio" name="mode" id="m-portal" value="portal">
+            <label for="m-portal">Portal</label>
+          </div>
+          <div class="mode-option">
+            <input type="radio" name="mode" id="m-speed" value="speed">
+            <label for="m-speed">Speed</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="card" id="buttons-section"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
